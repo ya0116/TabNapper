@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Napper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tab Napper</h1>
+      <p id="summary">Counting tabs…</p>
+    </div>
+    <label class="switch" title="Auto-sleep idle tabs">
+      <input type="checkbox" id="enabled" aria-label="Auto-sleep idle tabs">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <section id="ram" class="ram">
+    <div class="ram-row">
+      <span>System memory in use</span>
+      <strong id="ramText">…</strong>
+    </div>
+    <div class="bar"><div id="ramFill"></div></div>
+    <p id="memTotal" class="hint"></p>
+  </section>
+
+  <section class="controls">
+    <label class="row">
+      <span>Sleep tabs idle for</span>
+      <select id="minutes">
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="120">2 hours</option>
+        <option value="240">4 hours</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="keepSite">
+      <span id="keepSiteLabel">Never sleep this site</span>
+    </label>
+    <button id="sleepCurrent" class="primary big">Sleep this tab</button>
+    <div class="buttons">
+      <button id="sleepAll" class="secondary">Sleep other tabs</button>
+      <button id="wakeAll" class="secondary">Wake all</button>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+
+  <section>
+    <div class="list-head">
+      <h2>Tabs</h2>
+      <label class="sort">Sort by
+        <select id="sortBy">
+          <option value="idle">Idle time</option>
+          <option value="memory">Memory</option>
+        </select>
+      </label>
+    </div>
+    <ul id="tabs" class="list"></ul>
+  </section>
+
+  <section>
+    <details id="sessionsBox">
+      <summary>Sessions</summary>
+      <div class="buttons">
+        <button id="saveSession" class="secondary">Save this window</button>
+        <button id="saveClose" class="secondary">Save and close tabs</button>
+      </div>
+      <ul id="sessions" class="list compact"></ul>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary>Settings</summary>
+      <div class="settings">
+        <label class="check"><input type="checkbox" data-setting="protectForms"> <span>Keep tabs with unsaved form input awake</span></label>
+        <label class="check"><input type="checkbox" data-setting="skipPinned"> <span>Keep pinned tabs awake</span></label>
+        <label class="check"><input type="checkbox" data-setting="skipAudible"> <span>Keep tabs playing audio awake</span></label>
+        <label class="check"><input type="checkbox" data-setting="lowMemory"> <span>Sleep tabs early when memory runs low</span></label>
+        <label class="row indent">
+          <span>Low memory means under</span>
+          <select data-setting="lowMemoryPct">
+            <option value="10">10% free</option>
+            <option value="15">15% free</option>
+            <option value="20">20% free</option>
+            <option value="25">25% free</option>
+          </select>
+        </label>
+        <div id="wlBox" hidden>
+          <h2>Always awake</h2>
+          <ul id="wl" class="list compact"></ul>
+        </div>
+        <button id="shortcuts" class="link">Change keyboard shortcuts</button>
+      </div>
+    </details>
+  </section>
+
+  <footer id="napped"></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
